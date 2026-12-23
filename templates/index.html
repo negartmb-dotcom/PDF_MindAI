@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="PDF Mind AI — سامانه خلاصه‌سازی هوشمند PDF"/>
+  <title>PDF Mind AI | خلاصه‌ساز هوشمند PDF</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+  <section id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-mark">✦</div>
+      <span class="eyebrow">PDF MIND AI · SECURE ACCESS</span>
+      <h1>ورود به سامانه</h1>
+      <p>برای مشاهده تاریخچه و استفاده از خلاصه‌ساز، اطلاعات ورود را وارد کنید.</p>
+      <form id="login-form">
+      <label for="login-username">نام کاربری</label>
+      <input id="login-username" name="username" autocomplete="username" required maxlength="80"/>
+      <label for="login-password">رمز عبور</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="200"/>
+      <button class="primary-btn" type="submit">ورود امن به سامانه</button>
+      </form>
+      <div class="login-divider">یا ساخت حساب جدید</div>
+      <form id="register-form" class="register-form">
+        <label for="register-username">نام کاربری جدید</label>
+        <input id="register-username" autocomplete="username" minlength="3" maxlength="80" required />
+        <label for="register-password">رمز عبور (حداقل ۱۰ نویسه)</label>
+        <input id="register-password" type="password" autocomplete="new-password" minlength="10" maxlength="200" required />
+        <button class="outline-btn" type="submit">ایجاد حساب مستقل</button>
+      </form>
+      <div id="register-error" class="login-error hidden" role="alert"></div>
+      <div id="login-error" class="login-error hidden" role="alert"></div>
+      <small>تاریخچه هر حساب فقط برای همان کاربر قابل مشاهده است</small>
+    </div>
+  </section>
+  <div class="app-shell hidden" id="main-app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-symbol">✦</div><div><strong>PDF Mind <span>AI</span></strong><small>دستیار مطالعه هوشمند</small></div></div>
+      <nav aria-label="منوی اصلی">
+        <button class="nav-item active" data-tab="home"><span>▣</span> خلاصه‌سازی جدید</button>
+        <button class="nav-item" data-tab="history"><span>◷</span> تاریخچه خلاصه‌ها</button>
+        <button class="nav-item" data-tab="about"><span>ⓘ</span> درباره سامانه</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span id="ai-status">در حال بررسی اتصال...</span><small>نسخه ۱.۶ · خلاصه‌ساز هوشمند</small></div>
+    </aside>
+    <main class="content">
+      <header class="topbar"><div><span class="eyebrow">AI-POWERED DOCUMENT WORKSPACE</span><h1 id="section-title">خلاصه‌سازی اسناد، هوشمندتر از همیشه</h1><p id="section-desc">مطالب مهم PDF را در چند لحظه به یک خلاصه منظم و قابل‌مطالعه تبدیل کن.</p></div><div class="top-actions"><button id="logout-btn" class="outline-btn" type="button">خروج امن</button><div class="top-avatar">✦</div></div></header>
+      <section id="tab-home" class="tab-panel">
+        <div class="stats">
+          <div class="stat-card"><span>اسناد پردازش‌شده</span><strong id="stat-docs">۰</strong><small>در تاریخچه شما</small></div>
+          <div class="stat-card"><span>روش پردازش</span><strong>AI + PDF</strong><small>استخراج و تحلیل محتوا</small></div>
+          <div class="stat-card"><span>فرمت ورودی</span><strong>PDF</strong><small>حداکثر {{ max_mb }} مگابایت</small></div>
+        </div>
+        <div class="workspace">
+          <div class="panel panel-upload"><div class="panel-title"><div><span class="step">۰۱</span><h2>فایل خود را بارگذاری کن</h2></div><span class="tiny-tag">PDF ONLY</span></div>
+            <form id="upload-form">
+              <label class="drop-zone" id="drop-zone" for="pdf-file"><input id="pdf-file" type="file" accept=".pdf,application/pdf" hidden required/><span class="upload-icon">⇧</span><strong id="file-heading">فایل PDF را اینجا رها کن</strong><span id="file-subtitle">یا برای انتخاب فایل از سیستم کلیک کن</span><span class="file-cap">PDF · حداکثر {{ max_mb }} مگابایت</span></label>
+              <div class="options"><div class="field"><label for="level">میزان خلاصه‌سازی</label><select id="level"><option value="short">کوتاه — مرور سریع</option><option value="medium" selected>متوسط — پیشنهاد ما</option><option value="detailed">مفصل — توضیح بیشتر</option></select></div><div class="field"><label for="language">زبان خروجی</label><select id="language"><option value="fa" selected>فارسی</option><option value="en">English</option></select></div></div>
+              <button id="submit-btn" class="primary-btn" type="submit"><span>✦</span> شروع خلاصه‌سازی <span class="btn-arrow">←</span></button>
+              <div id="progress" class="progress hidden" role="status" aria-live="polite"><span class="spinner"></span><div><strong>در حال بررسی و خلاصه‌سازی سند...</strong><small>برای فایل‌های طولانی ممکن است کمی بیشتر زمان ببرد.</small></div></div>
+              <p class="footnote">فایل اصلی برای پردازش موقتاً دریافت می‌شود و ذخیره نمی‌شود؛ فقط خلاصه و اطلاعات لازم برای تاریخچه حساب شما ثبت می‌شود.</p>
+            </form>
+          </div>
+          <div class="panel tips-panel"><div class="panel-title"><div><span class="step">۰۲</span><h2>چه چیزی دریافت می‌کنی؟</h2></div></div>
+            <div class="benefit"><span>✍</span><div><strong>خلاصه منظم و قابل‌فهم</strong><p>مطالب اصلی سند بدون حاشیه‌پردازی</p></div></div>
+            <div class="benefit"><span>✓</span><div><strong>نکات کلیدی</strong><p>نکته‌های مهم برای مرور سریع</p></div></div>
+            <div class="benefit"><span>⌗</span><div><strong>کلمات کلیدی</strong><p>مفاهیم اصلی با یک نگاه</p></div></div>
+            <div class="tip-banner"><strong>نکته کاربردی</strong><p>برای بهترین نتیجه از PDFهای متنی استفاده کن؛ اسناد عکس‌برداری‌شده بدون OCR قابل پردازش نیستند.</p></div>
+          </div>
+        </div>
+        <section id="result" class="result-section hidden" aria-live="polite"><div class="result-head"><div><span class="eyebrow">YOUR DOCUMENT INSIGHTS</span><h2>خلاصه آماده است <span class="success-mark">✓</span></h2><p id="result-meta"></p></div><div class="result-actions"><button class="outline-btn" id="copy-btn">کپی خلاصه</button><a class="outline-btn" id="download-btn" href="#">↓ دریافت TXT</a></div></div><div class="summary-block"><h3>خلاصه سند</h3><div id="summary-text" class="summary-text"></div></div><div class="result-grid"><div class="summary-block"><h3>نکات کلیدی</h3><ul id="points-list" class="points-list"></ul></div><div class="summary-block"><h3>کلمات کلیدی</h3><div id="keywords-list" class="keywords"></div></div></div><div class="result-grid"><div class="summary-block"><h3>مفاهیم مهم</h3><ul id="concepts-list" class="points-list"></ul></div><div class="summary-block"><h3>اهداف و موضوعات</h3><ul id="objectives-list" class="points-list"></ul></div></div><div class="summary-block"><h3>نتیجه‌گیری</h3><p id="conclusion-text" class="summary-text"></p></div><div class="summary-block"><h3>گفت‌وگو با این سند</h3><div id="chat-log" class="chat-log"></div><form id="chat-form" class="chat-form"><input id="chat-input" maxlength="1000" required dir="auto" placeholder="سؤال خود را درباره سند بنویسید" aria-label="پرسش"/><button class="primary-btn" type="submit">پرسیدن</button></form></div></section>
+      </section>
+      <section id="tab-history" class="tab-panel hidden"><div class="section-heading"><h2>تاریخچه اسناد</h2><p>خلاصه‌هایی که قبلاً ساخته‌ای اینجا ذخیره می‌شوند.</p></div><input id="history-search" class="history-search" type="search" placeholder="جست‌وجو در نام اسناد"/><div id="history-list" class="history-list"><p class="empty">در حال دریافت تاریخچه...</p></div></section>
+      <section id="tab-about" class="tab-panel hidden"><div class="about-card"><span class="eyebrow">ABOUT THIS PROJECT</span><h2>درباره PDF Mind AI</h2><p>این سامانه با Python، FastAPI، PyMuPDF، SQLAlchemy و مدل متن‌باز از طریق Ollama (محلی) یا سهمیه رایگان Groq کار می‌کند.</p><div class="about-flow"><span>بارگذاری PDF</span><b>←</b><span>استخراج متن</span><b>←</b><span>تقسیم متن</span><b>←</b><span>هوش مصنوعی</span><b>←</b><span>خلاصه نهایی</span></div><p>در حالت Groq، متن سند برای پردازش به سرویس Groq ارسال می‌شود. خلاصه‌های تولیدشده ممکن است خطا داشته باشند؛ برای مطالب حساس متن اصلی را نیز بررسی کن.</p></div></section>
+      <div id="toast" class="toast hidden" role="alert"></div>
+      <footer>PDF Mind AI — ساخته‌شده با Python و هوش مصنوعی · نسخه ۱.۶</footer>
+    </main>
+  </div>
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>

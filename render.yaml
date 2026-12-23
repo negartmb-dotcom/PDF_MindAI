@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: pdf-mind-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render-free
+    healthCheckPath: /health
+    envVars:
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_TIMEOUT_SECONDS
+        value: "180"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: APP_PASSWORD
+        sync: false
+      - key: SESSION_HTTPS_ONLY
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOW_REGISTRATION
+        value: "true"
